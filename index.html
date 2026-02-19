@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoFlight - Book Flights with Crypto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✈️ CryptoFlight</h1>
+            <p>Find cheapest flights & pay with cryptocurrency</p>
+        </header>
+
+        <div class="search-box">
+            <h2>Search Flights</h2>
+            <div class="form-group">
+                <label>From:</label>
+                <input type="text" id="source" placeholder="e.g., Houston (IAH)">
+            </div>
+            <div class="form-group">
+                <label>To:</label>
+                <input type="text" id="destination" placeholder="e.g., Istanbul (IST)">
+            </div>
+            <div class="form-group">
+                <label>Month:</label>
+                <select id="month">
+                    <option value="">Select Month</option>
+                    <option value="january">January</option>
+                    <option value="february">February</option>
+                    <option value="march">March</option>
+                    <option value="april">April</option>
+                    <option value="may">May</option>
+                    <option value="june">June</option>
+                    <option value="july">July</option>
+                    <option value="august">August</option>
+                    <option value="september">September</option>
+                    <option value="october">October</option>
+                    <option value="november">November</option>
+                    <option value="december">December</option>
+                </select>
+            </div>
+            <button onclick="searchFlights()" class="search-btn">🔍 Find Cheapest Flights</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Searching for best prices...</p>
+        </div>
+
+        <div id="results" class="results hidden">
+            <h2>✈️ Available Flights</h2>
+            <div id="flights-list"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>🚀 Book Your Flight</h2>
+            <div id="selected-flight"></div>
+            <div class="crypto-payment">
+                <h3>Pay with Cryptocurrency</h3>
+                <div class="crypto-options">
+                    <button onclick="payWithCrypto('BTC')" class="crypto-btn btc">
+                        ₿ Bitcoin (BTC)
+                    </button>
+                    <button onclick="payWithCrypto('ETH')" class="crypto-btn eth">
+                        Ξ Ethereum (ETH)
+                    </button>
+                    <button onclick="payWithCrypto('USDT')" class="crypto-btn usdt">
+                        💵 USDT (Tether)
+                    </button>
+                </div>
+                <div id="payment-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
